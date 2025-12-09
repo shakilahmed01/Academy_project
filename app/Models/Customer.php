@@ -10,6 +10,9 @@ class Customer extends Model
     use HasFactory;
     protected $fillable = [
         'name',
-        'email'
+        'email',
+        'phone',
+        'address'
     ];
 }
+    
