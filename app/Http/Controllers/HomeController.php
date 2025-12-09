@@ -24,6 +24,6 @@ class HomeController extends Controller
     public function index()
     {
         $pageTitle = "Home";
-        return view('home',compact('pageTitle'));
+        return view('admin.index',compact('pageTitle'));
     }
 }
