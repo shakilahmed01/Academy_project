@@ -10,6 +10,13 @@ class CustomerController extends Controller
 {
     public function create(Request $data)
     {
+        $data->validate([
+            'name' => 'required|string',
+            'email' => 'required|email|unique:customers,email',
+            'phone' => 'required|string|max:20',
+            'address' => 'required|string|max:500',
+        ]);
+
         $customers = new Customer();
 
         $customers->name = $data->name;
@@ -20,7 +27,7 @@ class CustomerController extends Controller
         $customers->save();
 
 
-        return back();
+        return back()->with('success','Customer added successful!');
     }
 
     public function index()
@@ -61,8 +68,13 @@ class CustomerController extends Controller
 
     public function delete($id)
     {
+        $id->validate([
+            'id' => 'required|integer|exists:customers,id'                       
+     ]);
+
         $delete = Customer::find($id);
         $delete->delete();
         return redirect()->route('customer.list');
+        return back()->with('success','Customer deleted successful!');
     }
 }
