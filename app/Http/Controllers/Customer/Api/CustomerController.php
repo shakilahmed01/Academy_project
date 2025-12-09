@@ -13,4 +13,55 @@ class CustomerController extends Controller
         $customers = Customer::all();
         return response()->json($customers, 200);
     }
+
+    public function store(Request $request)
+    {
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:customers,email',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:255',
+        ]);
+
+        $customer = Customer::create($validatedData);
+        return response()->json($customer, 201);
+    }
+
+    public function show($id)
+    {
+        $customer = Customer::find($id);
+        if (!$customer) {
+            return response()->json(['message' => 'Customer not found'], 404);
+        }
+        return response()->json($customer, 200);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $customer = Customer::find($id);
+        if (!$customer) {
+            return response()->json(['message' => 'Customer not found'], 404);
+        }
+
+        $validatedData = $request->validate([
+            'name' => 'sometimes|required|string|max:255',
+            'email' => 'sometimes|required|email|unique:customers,email,' . $id,
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:255',
+        ]);
+
+        $customer->update($validatedData);
+        return response()->json($customer, 200);
+    }
+
+    public function destroy($id)
+    {
+        $customer = Customer::find($id);
+        if (!$customer) {
+            return response()->json(['message' => 'Customer not found'], 404);
+        }
+
+        $customer->delete();
+        return response()->json(['message' => 'Customer deleted successfully'], 200);
+    }
 }
