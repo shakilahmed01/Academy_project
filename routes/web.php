@@ -21,7 +21,7 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home')->middleware('otp.verified');
 
 Route::get('/customer/index', [CustomerController::class, 'index'])->name('customer.index')->middleware('auth');
 Route::get('/customer/list', [CustomerController::class, 'list'])->name('customer.list')->middleware('auth');
@@ -29,3 +29,11 @@ Route::get('/customer/edit/{id}', [CustomerController::class, 'edit'])->name('cu
 Route::get('/customer/delete/{id}', [CustomerController::class, 'delete'])->name('customer.delete')->middleware('auth');
 Route::post('/customer/update', [CustomerController::class, 'update'])->name('customer.update')->middleware('auth');
 Route::post('/customer/create', [CustomerController::class, 'create'])->name('customer.create');
+
+
+// OTP verification routes
+Route::middleware('auth')->group(function () {
+    Route::get('/otp/verify', [\App\Http\Controllers\Auth\OtpController::class, 'showVerifyForm'])->name('otp.verify.form');
+    Route::post('/otp/verify', [\App\Http\Controllers\Auth\OtpController::class, 'verify'])->name('otp.verify');
+    Route::post('/otp/resend', [\App\Http\Controllers\Auth\OtpController::class, 'resend'])->name('otp.resend');
+});

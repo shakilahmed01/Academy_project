@@ -69,4 +69,13 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
         ]);
     }
+
+    /**
+     * The user has been registered.
+     */
+    protected function registered(\Illuminate\Http\Request $request, $user)
+    {
+        // Redirect newly-registered users to the OTP verification page
+        return redirect()->route('otp.verify.form');
+    }
 }
